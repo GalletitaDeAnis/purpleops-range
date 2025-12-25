@@ -1,0 +1,18 @@
+id: R002
+title: Suspicious scheduled task creation (persistence indicator)
+description: Flags a newly created scheduled task with a non-standard name or execution path.
+severity: high
+confidence: 0.7
+when_event_type: system.task_created
+conditions:
+  - field: details.task_name
+    op: regex
+    value: '(updatecheck|driverhelper|onedrive\s*update)'
+  - field: details.run_path
+    op: regex
+    value: "(appdata|temp|\\users\\)"
+rationale: >
+  Scheduled tasks running from user-writable locations are a common persistence pattern.
+tags:
+  - attack.t1053.005
+  - attack.t1547

@@ -1,0 +1,11 @@
+id: S03-discovery-sim
+title: Discovery commands (benign)
+description: Simulates execution of common system discovery commands.
+attack:
+  techniques:
+    - T1082
+    - T1087
+expected_detections:
+  - R003
+safety: >
+  This scenario is benign/synthetic and generates log-like events only.

@@ -1,0 +1,18 @@
+id: R001
+title: Auth failure burst (possible password guessing)
+description: Detects an event marked as a burst of repeated authentication failures within a short window.
+severity: medium
+confidence: 0.65
+when_event_type: auth.login
+conditions:
+  - field: details.result
+    op: equals
+    value: failure
+  - field: details.failure_burst
+    op: equals
+    value: true
+rationale: >
+  A short, repeated sequence of failed logins may indicate password guessing or a misconfigured client.
+tags:
+  - attack.t1110
+  - attack.t1078

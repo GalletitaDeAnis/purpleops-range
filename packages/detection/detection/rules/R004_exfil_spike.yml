@@ -1,0 +1,14 @@
+id: R004
+title: Outbound transfer spike (exfil-like pattern)
+description: Flags an outbound transfer event marked as an unusual spike for the host.
+severity: high
+confidence: 0.65
+when_event_type: net.bytes_sent
+conditions:
+  - field: details.exfil_spike
+    op: equals
+    value: true
+rationale: >
+  A sudden spike of outbound transfer can indicate data staging/exfiltration, especially after discovery/persistence signals.
+tags:
+  - attack.t1041

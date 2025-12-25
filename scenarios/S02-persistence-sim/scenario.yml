@@ -1,0 +1,11 @@
+id: S02-persistence-sim
+title: Scheduled task persistence indicator
+description: Simulates creation of a scheduled task running from a user-writable path.
+attack:
+  techniques:
+    - T1053.005
+    - T1547
+expected_detections:
+  - R002
+safety: >
+  This scenario is benign/synthetic and generates log-like events only.

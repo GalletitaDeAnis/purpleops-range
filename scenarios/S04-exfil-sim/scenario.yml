@@ -1,0 +1,10 @@
+id: S04-exfil-sim
+title: Outbound transfer spike (exfil-like)
+description: Simulates a sudden outbound transfer spike marker after discovery activity.
+attack:
+  techniques:
+    - T1041
+expected_detections:
+  - R004
+safety: >
+  This scenario is benign/synthetic and generates log-like events only.

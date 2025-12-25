@@ -1,0 +1,11 @@
+id: S01-auth-anomaly
+title: Auth anomaly (failure burst)
+description: Simulates a burst of repeated authentication failures followed by a successful login.
+attack:
+  techniques:
+    - T1110
+    - T1078
+expected_detections:
+  - R001
+safety: >
+  This scenario is benign/synthetic and generates log-like events only.

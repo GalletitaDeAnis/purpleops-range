@@ -1,0 +1,15 @@
+id: R003
+title: Discovery command execution (benign simulation)
+description: Detects execution of common system discovery commands.
+severity: low
+confidence: 0.55
+when_event_type: process.start
+conditions:
+  - field: details.process_name
+    op: regex
+    value: "^(whoami|systeminfo|ipconfig|net1?)\.exe$"
+rationale: >
+  These commands are frequently used for discovery; in isolation they may be benign.
+tags:
+  - attack.t1082
+  - attack.t1087

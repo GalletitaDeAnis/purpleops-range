@@ -1,0 +1,8 @@
+pydantic==2.10.4
+celery==5.4.0
+redis==5.2.1
+sqlmodel==0.0.22
+psycopg[binary]==3.2.3
+boto3==1.35.82
+pyyaml==6.0.2
+tenacity==9.0.0
